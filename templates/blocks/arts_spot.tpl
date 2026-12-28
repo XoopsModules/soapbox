@@ -1,6 +1,6 @@
 <{if $block.display != 0}>
     <{if $block.showspotlight != 1 }>
-        <{foreach item=art from=`$block.artdatas` key=key}>
+        <{foreach item=art from=$block.artdatas key=key}>
             <{if $key == 1}>
                 <ul>
             <{/if}>
@@ -14,7 +14,7 @@
         <{/if}>
     <{else}>
         <{if $block.verticaltemplate == 1 }>
-            <{foreach item=art from=`$block.artdatas` key=key }>
+            <{foreach item=art from=$block.artdatas key=key }>
                 <{if $key == 1 }>
                     <div style="font-size: 12px; font-weight: bold; background-color: #ccc; padding: 2px 6px; margin: 0;">
                         <a
@@ -57,7 +57,7 @@
                 </ul>
             <{/if}>
         <{elseif verticaltemplate == 0}>
-            <{foreach item=art from=`$block.artdatas` key=key}>
+            <{foreach item=art from=$block.artdatas key=key}>
                 <{if $key == 1 }>
                     <div style="float:left; width: 48%; margin-right: 10px;">
                         <div style="font-size: 12px; font-weight: bold; background-color: #ccc; padding: 2px 6px; margin: 0;">

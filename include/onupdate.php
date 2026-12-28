@@ -138,4 +138,6 @@ function xoops_module_update_soapbox(\XoopsModule $module, $previousVersion = nu
         $sql = 'DELETE FROM ' . $xoopsDB->prefix('tplfile') . " WHERE `tpl_module` = '" . $module->getVar('dirname', 'n') . "' AND `tpl_file` LIKE '%.html%'";
         $xoopsDB->queryF($sql);
     }
+
+    return true;
 }

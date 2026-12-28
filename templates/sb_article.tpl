@@ -77,9 +77,9 @@
     <{ if $authorpm_link }>
     <{$authorpm_link}>
     <{ /if }>
-    <a href="print.php?articleID=<{$story.id}>"><img src="<{xoModuleIcons16 printer.png}>" border="0"
+    <a href="print.php?articleID=<{$story.id}>"><img src="<{xoModuleIcons16 'printer.png'}>" border="0"
                                                      alt="<{$smarty.const._MD_SOAPBOX_PRINTERFRIENDLY}>"></a>
-    <a href="<{$mail_link}>" target="_top"><img src="<{xoModuleIcons16 mail_forward.png}>" border="0"
+    <a href="<{$mail_link}>" target="_top"><img src="<{xoModuleIcons16 'mail_forward.png'}>" border="0"
                                                 alt="<{$smarty.const._MD_SOAPBOX_SENDSTORY}>"></a>
 </div>
 

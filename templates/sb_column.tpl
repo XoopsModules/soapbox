@@ -23,34 +23,34 @@
     </tr>
     </td></table>
 <!-- Start topic loop -->
-<{foreach item=articles from=$articles}>
+<{foreach item=item_articles from=$articles}>
     <div class="art">
         <div>
             <table>
                 <tbody>
                 <tr>
                     <td>
-                        <h3 class="reddish"><a href="article.php?articleID=<{$articles.id}>"><{$articles.headline}></a>
+                        <h3 class="reddish"><a href="article.php?articleID=<{$item_articles.id}>"><{$item_articles.headline}></a>
                         </h3>
                     </td>
-                    <td style="text-align: right;"><{$articles.adminlinks}><{$articles.userlinks}></td>
+                    <td style="text-align: right;"><{$item_articles.adminlinks}><{$item_articles.userlinks}></td>
                 </tr>
                 </tbody>
             </table>
         </div>
 
-        <div class="intro8"><{$articles.teaser}></div>
+        <div class="intro8"><{$item_articles.teaser}></div>
 
         <table class="clean" cellspacing="0" cellpadding="0">
             <tr>
                 <td valign="top">
-                    <div class="coldesc8"><{$smarty.const._MD_SOAPBOX_POSTED}>: <{$articles.datesub}>
+                    <div class="coldesc8"><{$smarty.const._MD_SOAPBOX_POSTED}>: <{$item_articles.datesub}>
                         | <{$smarty.const._MD_SOAPBOX_TIMESREAD}>
-                        : <{$articles.counter}> <{if $showrating == 1}> | <{$articles.rating}> [<{$articles.votes}>]<{/if}></div>
+                        : <{$item_articles.counter}> <{if $showrating == 1}> | <{$item_articles.rating}> [<{$item_articles.votes}>]<{/if}></div>
                 </td>
                 <td>
                     <div class="coldesc8" align="right"><a
-                                href="article.php?articleID=<{$articles.id}>"><b><{$smarty.const._MD_SOAPBOX_MORE}></b></a>
+                                href="article.php?articleID=<{$item_articles.id}>"><b><{$smarty.const._MD_SOAPBOX_MORE}></b></a>
                     </div>
                 </td>
             </tr>

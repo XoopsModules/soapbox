@@ -17,9 +17,9 @@ $editorHandler = \XoopsEditorHandler::getInstance();
 
 // ------------------- Informations ------------------- //
 $modversion = [
-    'version'             => 1.70,
-    'module_status'       => 'Beta 2',
-    'release_date'        => '2019/02/18',
+    'version'             => '1.70.0',
+    'module_status'       => 'Final',
+    'release_date'        => '2026/12/28',
     'name'                => _MI_SOAPBOX_NAME,
     'description'         => _MI_SOAPBOX_DESC,
     'official'            => 0,

@@ -1,11 +1,11 @@
 <{if $block.display != 0}>
 <{if $block.verticaltemplate == 1}>
 <{if $block.showspotlight != 1}>
-    <{foreach item=column from=`$block.coldatas`}>
+    <{foreach item=column from=$block.coldatas}>
         <div style='font-size: 12px; font-weight: bold; background-color: #ccc; padding: 2px 6px; margin: 0;'><a
                     href='<{$xoops_url}>/modules/<{$block.moduledir}>/column.php?columnID=<{$column.columnID}>'><{$column.name}>
         </div>
-        <{foreach item=art from=`$column.artdatas` key=key}>
+        <{foreach item=art from=$column.artdatas key=key}>
             <{if $key == 1}>
                 <ul>
             <{/if}>
@@ -19,7 +19,7 @@
         <{/if}>
     <{/foreach}>
 <{else}>
-    <{foreach item=column from=`$block.coldatas`}>
+    <{foreach item=column from=$block.coldatas}>
         <div style="font-size: 12px; font-weight: bold; background-color: #ccc; padding: 2px 6px; margin: 0;"><a
                     href="<{$xoops_url}>/modules/<{$block.moduledir}>/column.php?columnID=<{$column.columnID}>"><{$column.name}>
         </div>
@@ -33,7 +33,7 @@
             <{/if}>
             <{$column.description}></div>
         <div style="height: 0; clear: both;"></div>
-        <{foreach item=art from=`$column.artdatas` key=key }>
+        <{foreach item=art from=$column.artdatas key=key }>
             <{if $key == 1}>
                 <div>
                     <h4 style="margin: 6px 0;"><a
@@ -68,12 +68,12 @@
 <{/if}>
 <{elseif verticaltemplate == 0}>
 <{if $block.showspotlight != 1}>
-<{foreach item=column from=`$block.coldatas`}>
+<{foreach item=column from=$block.coldatas}>
 <div style='float:left; width: 48%; margin-right: 10px;'>
     <div style='font-size: 12px; font-weight: bold; background-color: #ccc; padding: 2px 6px; margin: 0;'><a
                 href='<{$xoops_url}>/modules/<{$block.moduledir}>/column.php?columnID=<{$column.columnID}>'><{$column.name}>
     </div>
-    <{foreach item=art from=`$column.artdatas` key=key}>
+    <{foreach item=art from=$column.artdatas key=key}>
     <{if $key == 1}>
     <ul>
         <{/if}>
@@ -88,7 +88,7 @@
     <{cycle values="</div>,</div><div style='height: 0; clear: both;'></div>" }>
     <{/foreach}>
     <{else}>
-    <{foreach item=column from=`$block.coldatas`}>
+    <{foreach item=column from=$block.coldatas}>
         <div style="float:left; width: 48%; margin-right: 10px;">
             <div style="font-size: 12px; font-weight: bold; background-color: #ccc; padding: 2px 6px; margin: 0;"><a
                         href="<{$xoops_url}>/modules/<{$block.moduledir}>/column.php?columnID=<{$column.columnID}>"><{$column.name}>
@@ -106,7 +106,7 @@
         <{if $block.showartcles != 1}>
             <{cycle values=",</div><div style='height: 0; clear: both;'></div>" }>
         <{else}>
-            <{foreach item=art from=`$column.artdatas` key=key }>
+            <{foreach item=art from=$column.artdatas key=key }>
                 <{if $key == 1 }>
                     <div>
                     <div style="font-size: 12px; font-weight: bold; background-color: #ccc; padding: 2px 6px; margin: 0;">

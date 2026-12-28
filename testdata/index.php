@@ -18,7 +18,7 @@ use XoopsModules\Soapbox;
 use XoopsModules\Soapbox\Common;
 
 require_once dirname(dirname(dirname(__DIR__))) . '/mainfile.php';
-require_once dirname(__DIR__) . '/preloads/autoloader.php';
+require_once dirname(__DIR__) . '/include/common.php';
 
 $op = \Xmf\Request::getCmd('op', '');
 

@@ -110,4 +110,22 @@ class Migrate extends \Xmf\Database\Migrate
         $this->convertIPAddresses('newbb_posts', 'poster_ip');
         $this->convertIPAddresses('newbb_report', 'reporter_ip');
     }
+
+    /**
+     * Without a complete definition the comparison would remove columns that are needed: stop instead
+     *
+     * @return array
+     */
+    public function getTargetDefinitions()
+    {
+        $file = $this->tableDefinitionFile;
+        $definitions = is_file($file) ? parent::getTargetDefinitions() : null;
+        foreach ($this->moduleTables as $table) {
+            if (!is_array($definitions) || empty($definitions[$table]['columns'])) {
+                redirect_header('index.php', 5, 'No definition of the table ' . $table . ' in the folder sql. Nothing was changed.');
+            }
+        }
+
+        return $definitions;
+    }
 }
