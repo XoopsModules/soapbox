@@ -17,9 +17,29 @@
 use XoopsModules\Soapbox;
 use XoopsModules\Soapbox\Common;
 
-require dirname(dirname(dirname(__DIR__))) . '/mainfile.php';
-include dirname(__DIR__) . '/preloads/autoloader.php';
+require_once dirname(dirname(dirname(__DIR__))) . '/mainfile.php';
+require_once dirname(__DIR__) . '/preloads/autoloader.php';
+
 $op = \Xmf\Request::getCmd('op', '');
+
+if (in_array($op, ['load', 'save'], true)) {
+    // Only for administrators of this module
+    $sampleModule = xoops_getHandler('module')->getByDirname(basename(dirname(__DIR__)));
+    if (!is_object($sampleModule) || !is_object($GLOBALS['xoopsUser']) || !$GLOBALS['xoopsUser']->isAdmin($sampleModule->getVar('mid'))) {
+        redirect_header(XOOPS_URL . '/index.php', 3, _NOPERM);
+    }
+    // Ask first
+    if ('POST' !== \Xmf\Request::getMethod() || !\Xmf\Request::hasVar('ok', 'POST')) {
+        Soapbox\Helper::getInstance()->loadLanguage('common');
+        require_once XOOPS_ROOT_PATH . '/header.php';
+        xoops_confirm(['op' => $op, 'ok' => 1], 'index.php', constant('CO_SOAPBOX_' . ('load' === $op ? 'ADD' : 'SAVE') . '_SAMPLEDATA'), _SUBMIT);
+        require_once XOOPS_ROOT_PATH . '/footer.php';
+        exit();
+    }
+    if (!$GLOBALS['xoopsSecurity']->check()) {
+        redirect_header('../admin/index.php', 3, implode('<br>', $GLOBALS['xoopsSecurity']->getErrors()));
+    }
+}
 
 switch ($op) {
     case 'load':
